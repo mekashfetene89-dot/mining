@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bule Hora Mineral & Gold Trading Management System</title>
+
+<style>
+
+/* ================= GENERAL ================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --navy: #101d2b;
+    --navy-dark: #09121c;
+    --navy-light: #1d344a;
+    --gold: #d6ad50;
+    --gold-dark: #b58a2d;
+    --gold-light: #f5dfa0;
+    --white: #ffffff;
+    --bg: #f5f7fa;
+    --text: #344256;
+    --muted: #64748b;
+    --sidebar-width: 275px;
+    --sidebar-collapsed: 82px;
+}
+
+body {
+    font-family: "Times New Roman", Times, serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* ================= SIDEBAR NAVIGATION ================= */
+
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: linear-gradient(180deg, var(--navy) 0%, var(--navy-dark) 100%);
+    color: white;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    z-index: 1000;
+    border-right: 1px solid rgba(214, 173, 80, 0.25);
+    box-shadow: 4px 0 25px rgba(0, 0, 0, 0.25);
+    transition: width 0.3s ease, transform 0.3s ease;
+    overflow-y: auto;
+}
+
+.sidebar::-webkit-scrollbar {
+    width: 5px;
+}
+
+.sidebar::-webkit-scrollbar-thumb {
+    background: rgba(214, 173, 80, 0.3);
+    border-radius: 10px;
+}
+
+/* Collapsed State for Desktop */
+.sidebar.collapsed {
+    width: var(--sidebar-collapsed);
+}
+
+.sidebar.collapsed .logo-text,
+.sidebar.collapsed .nav-text,
+.sidebar.collapsed .sidebar-footer-btns,
+.sidebar.collapsed .nav-category {
+    display: none;
+}
+
+.sidebar.collapsed .sidebar-header {
+    justify-content: center;
+    padding: 20px 10px;
+}
+
+.sidebar.collapsed .sidebar-nav a {
+    justify-content: center;
+    padding: 14px 10px;
+}
+
+.sidebar-header {
+    padding: 22px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    gap: 10px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-icon {
+    min-width: 44px;
+    height: 44px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--navy);
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    font-size: 22px;
+    font-weight: bold;
+    box-shadow: 0 0 15px rgba(214, 173, 80, 0.35);
+}
+
+.logo-text h2 {
+    color: var(--gold);
+    font-size: 17px;
+    letter-spacing: 0.5px;
+    line-height: 1.2;
+}
+
+.logo-text p {
+    font-size: 11px;
+    color: #cbd5e1;
+    margin-top: 2px;
+}
+
+.collapse-btn {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(214, 173, 80, 0.3);
+    color: var(--gold);
+    width: 30px;
+    height: 30px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.collapse-btn:hover {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+.nav-category {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #94a3b8;
+    padding: 18px 22px 8px;
+    font-weight: bold;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 12px;
+    gap: 6px;
+    flex-grow: 1;
+}
+
+.sidebar-nav a {
+    color: #e2e8f0;
+    font-size: 16px;
+    padding: 12px 15px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    transition: all 0.25s ease;
+    border-left: 3px solid transparent;
+}
+
+.sidebar-nav a .nav-icon {
+    font-size: 19px;
+    min-width: 24px;
+    text-align: center;
+}
+
+.sidebar-nav a:hover,
+.sidebar-nav a.active-link {
+    background: rgba(214, 173, 80, 0.14);
+    color: var(--gold);
+    border-left-color: var(--gold);
+    transform: translateX(3px);
+}
+
+.sidebar-footer {
+    padding: 18px 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    background: rgba(0, 0, 0, 0.2);
+}
+
+.sidebar-footer-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.btn-gold {
+    background: linear-gradient(135deg, var(--gold), #c29638);
+    color: var(--navy);
+    box-shadow: 0 4px 12px rgba(214, 173, 80, 0.25);
+}
+
+.btn-outline {
+    border: 1.5px solid var(--gold);
+    color: var(--gold);
+    background: transparent;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(214, 173, 80, 0.4);
+}
+
+.btn-outline:hover {
+    background: var(--gold);
+    color: var(--navy);
+}
+
+/* ================= MOBILE TOPBAR ================= */
+
+.mobile-topbar {
+    display: none;
+    position: sticky;
+    top: 0;
+    z-index: 950;
+    background: var(--navy);
+    color: white;
+    padding: 12px 5%;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(214, 173, 80, 0.25);
+    box-shadow: 0 3px 15px rgba(0, 0, 0, 0.25);
+}
+
+.menu-toggle {
+    background: rgba(214, 173, 80, 0.15);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 990;
+    backdrop-filter: blur(2px);
+}
+
+.sidebar-overlay.active {
+    display: block;
+}
+
+/* ================= MAIN CONTENT WRAPPER ================= */
+
+.main-wrapper {
+    margin-left: var(--sidebar-width);
+    width: calc(100% - var(--sidebar-width));
+    transition: margin-left 0.3s ease, width 0.3s ease;
+}
+
+.main-wrapper.expanded {
+    margin-left: var(--sidebar-collapsed);
+    width: calc(100% - var(--sidebar-collapsed));
+}
+
+/* ================= HERO SLIDER ================= */
+
+.hero-slider {
+    position: relative;
+    height: 580px;
+    overflow: hidden;
+    background: var(--navy);
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 60px 7%;
+    opacity: 0;
+    visibility: hidden;
+    transform: scale(1.05);
+    transition: opacity 1s ease, transform 5s ease;
+}
+
+.slide.active {
+    opacity: 1;
+    visibility: visible;
+    transform: scale(1);
+    z-index: 1;
+}
+
+.slide-content {
+    max-width: 720px;
+    color: white;
+    animation: slideText 1s ease;
+}
+
+@keyframes slideText {
+    from {
+        opacity: 0;
+        transform: translateY(35px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.slide-label {
+    display: inline-block;
+    background: rgba(214, 173, 80, 0.18);
+    border: 1px solid rgba(214, 173, 80, 0.45);
+    padding: 6px 14px;
+    border-radius: 30px;
+    color: var(--gold-light);
+    font-size: 13px;
+    letter-spacing: 2px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.slide-content h1 {
+    font-size: 46px;
+    line-height: 1.2;
+    margin-bottom: 20px;
+    color: white;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+}
+
+.slide-content h1 span {
+    color: var(--gold);
+}
+
+.slide-content p {
+    max-width: 620px;
+    font-size: 18px;
+    color: #e2e8f0;
+    margin-bottom: 28px;
+}
+
+.slider-btn {
+    display: inline-block;
+    padding: 12px 26px;
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: bold;
+    border-radius: 6px;
+    margin: 5px 10px 5px 0;
+    transition: 0.3s;
+    font-size: 16px;
+}
+
+.slider-btn:hover {
+    background: white;
+    transform: translateY(-3px);
+}
+
+.second-btn {
+    background: rgba(16, 29, 43, 0.65);
+    color: white;
+    border: 2px solid var(--gold);
+}
+
+.slider-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 5;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(16, 29, 43, 0.75);
+    color: white;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 18px;
+    transition: 0.3s;
+}
+
+.slider-arrow:hover {
+    background: var(--gold);
+    color: var(--navy);
+    border-color: var(--gold);
+}
+
+.slider-arrow.prev {
+    left: 20px;
+}
+
+.slider-arrow.next {
+    right: 20px;
+}
+
+.slider-dots {
+    position: absolute;
+    bottom: 22px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 6;
+    display: flex;
+    gap: 10px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    border: 1px solid white;
+    background: transparent;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.dot.active {
+    background: var(--gold);
+    border-color: var(--gold);
+    width: 32px;
+    border-radius: 10px;
+}
+
+/* ================= GENERAL SECTION ================= */
+
+section:not(.hero-slider) {
+    padding: 75px 6%;
+}
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 42px;
+}
+
+.section-heading h2 {
+    font-size: 34px;
+    color: var(--navy);
+    margin-bottom: 10px;
+}
+
+.section-heading h2 span {
+    color: var(--gold-dark);
+}
+
+.section-heading p {
+    color: var(--muted);
+    max-width: 650px;
+    margin: auto;
+    font-size: 17px;
+}
+
+.section-line {
+    width: 70px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--gold), var(--gold-dark));
+    margin: 14px auto;
+    border-radius: 5px;
+}
+
+/* ================= GOLD RATES ================= */
+
+.rates-section {
+    background: white;
+}
+
+.rates-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.rate-card {
+    background: var(--bg);
+    padding: 35px 25px;
+    text-align: center;
+    border-radius: 12px;
+    border-top: 4px solid var(--navy);
+    border-bottom: 4px solid var(--gold);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+    transition: 0.35s;
+}
+
+.rate-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 32px rgba(16, 29, 43, 0.12);
+}
+
+.rate-card .karat {
+    font-size: 25px;
+    color: var(--navy);
+    font-weight: bold;
+}
+
+.rate-card h3 {
+    color: var(--gold-dark);
+    font-size: 32px;
+    margin: 14px 0 8px;
+}
+
+.rate-card p {
+    color: var(--muted);
+    font-size: 16px;
+}
+
+.demo-note {
+    text-align: center;
+    margin-top: 28px;
+    color: #9b6d16;
+    font-size: 14px;
+    background: #fffbeb;
+    padding: 10px 18px;
+    border-radius: 8px;
+    display: inline-block;
+    border: 1px solid #fde68a;
+}
+
+.note-wrapper {
+    text-align: center;
+}
+
+/* ================= GOLD TYPES ================= */
+
+.gold-types {
+    background: var(--bg);
+}
+
+.gold-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+}
+
+.gold-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.07);
+    transition: all 0.35s ease;
+    width: calc(33.333% - 16px);
+    min-width: 270px;
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(214, 173, 80, 0.15);
+}
+
+.gold-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 35px rgba(16, 29, 43, 0.15);
+    border-color: var(--gold);
+}
+
+.gold-image-wrapper {
+    height: 210px;
+    width: 100%;
+    overflow: hidden;
+    position: relative;
+    background: #101d2b;
+}
+
+.gold-image-wrapper img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+    display: block;
+}
+
+.gold-card:hover .gold-image-wrapper img {
+    transform: scale(1.08);
+}
+
+.gold-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    background: rgba(16, 29, 43, 0.85);
+    color: var(--gold);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    border: 1px solid rgba(214, 173, 80, 0.4);
+}
+
+.gold-card-content {
+    padding: 22px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.gold-card h3 {
+    color: var(--navy);
+    margin-bottom: 10px;
+    font-size: 20px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 8px;
+}
+
+.gold-card p {
+    color: var(--muted);
+    font-size: 15px;
+    margin-bottom: 16px;
+}
+
+.gold-tag {
+    align-self: flex-start;
+    background: #fff4d8;
+    color: #896316;
+    padding: 5px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* ================= SERVICES ================= */
+
+.services-section {
+    background: white;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+}
+
+.service-card {
+    padding: 32px 24px;
+    background: var(--bg);
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #e2e8f0;
+    transition: 0.35s;
+}
+
+.service-card:hover {
+    border-color: var(--gold);
+    background: white;
+    transform: translateY(-8px);
+    box-shadow: 0 15px 32px rgba(16, 29, 43, 0.1);
+}
+
+.service-icon {
+    width: 68px;
+    height: 68px;
+    background: linear-gradient(135deg, #fff3d1, #fde6a8);
+    color: #9a6c11;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    font-size: 28px;
+    margin: 0 auto 18px;
+    box-shadow: 0 4px 12px rgba(214, 173, 80, 0.25);
+}
+
+.service-card h3 {
+    color: var(--navy);
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.service-card p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* ================= PORTALS ================= */
+
+.portals-section {
+    background: linear-gradient(135deg, var(--navy), #0c1622);
+}
+
+.portals-section .section-heading h2 {
+    color: white;
+}
+
+.portals-section .section-heading p {
+    color: #cbd5e1;
+}
+
+.portals-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.portal-card {
+    background: rgba(29, 52, 74, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    padding: 30px 18px;
+    border-radius: 12px;
+    text-align: center;
+    color: white;
+    transition: 0.35s;
+}
+
+.portal-card:hover {
+    border-color: var(--gold);
+    background: var(--navy-light);
+    transform: translateY(-8px);
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.35);
+}
+
+.portal-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.portal-card h3 {
+    color: var(--gold);
+    margin-bottom: 10px;
+    font-size: 20px;
+}
+
+.portal-card p {
+    font-size: 15px;
+    color: #cbd5e1;
+    margin-bottom: 18px;
+}
+
+/* ================= ABOUT ================= */
+
+.about-section {
+    background: white;
+}
+
+.about-content {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.about-content h2 {
+    color: var(--navy);
+    font-size: 32px;
+    margin-bottom: 16px;
+}
+
+.about-content p {
+    color: var(--muted);
+    margin-bottom: 15px;
+    font-size: 17px;
+}
+
+.about-box {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    color: white;
+    padding: 45px 30px;
+    border-radius: 14px;
+    text-align: center;
+    border: 2px solid rgba(214, 173, 80, 0.3);
+    box-shadow: 0 15px 35px rgba(16, 29, 43, 0.15);
+}
+
+.big-icon {
+    font-size: 68px;
+    color: var(--gold);
+}
+
+.about-box h3 {
+    color: var(--gold);
+    margin: 15px 0 8px;
+    font-size: 25px;
+}
+
+.about-box p {
+    color: #e2e8f0;
+    margin-bottom: 6px;
+}
+
+/* ================= FOOTER ================= */
+
+footer {
+    background: #081019;
+    color: white;
+    padding: 50px 6% 22px;
+    border-top: 3px solid var(--gold);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 35px;
+    margin-bottom: 35px;
+}
+
+footer h3 {
+    color: var(--gold);
+    margin-bottom: 16px;
+    font-size: 21px;
+}
+
+footer p,
+footer a {
+    color: #cbd5e1;
+    font-size: 15px;
+    display: block;
+    margin-bottom: 10px;
+}
+
+footer a:hover {
+    color: var(--gold);
+    padding-left: 4px;
+    transition: 0.2s;
+}
+
+.copyright {
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    padding-top: 20px;
+    text-align: center;
+    color: #94a3b8;
+    font-size: 14px;
+}
+
+/* ================= BACK TO TOP ================= */
+
+#topButton {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: var(--gold);
+    color: var(--navy);
+    border: none;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    display: none;
+    z-index: 999;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+    transition: 0.3s;
+}
+
+#topButton:hover {
+    transform: translateY(-4px);
+    background: white;
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 1150px) {
+    .gold-card {
+        width: calc(50% - 12px);
+    }
+
+    .portals-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 900px) {
+    .mobile-topbar {
+        display: flex;
+    }
+
+    .collapse-btn {
+        display: none;
+    }
+
+    .sidebar {
+        transform: translateX(-100%);
+        width: 270px;
+    }
+
+    .sidebar.mobile-open {
+        transform: translateX(0);
+    }
+
+    .main-wrapper,
+    .main-wrapper.expanded {
+        margin-left: 0;
+        width: 100%;
+    }
+
+    .rates-grid,
+    .services-grid,
+    .about-content,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .gold-card {
+        width: 100%;
+    }
+
+    .hero-slider {
+        height: 500px;
+    }
+
+    .slide-content h1 {
+        font-size: 34px;
+    }
+}
+
+@media (max-width: 520px) {
+    .portals-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .slide-content h1 {
+        font-size: 28px;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= MOBILE TOP HEADER ================= -->
+
+<div class="mobile-topbar">
+    <div class="logo">
+        <div class="logo-icon" style="width:38px; height:38px; font-size:18px;">◆</div>
+        <div class="logo-text">
+            <h2 style="font-size:16px;">BULE HORA MINING</h2>
+            <p style="font-size:10px;">West Guji Zone</p>
+        </div>
+    </div>
+
+    <button class="menu-toggle" id="mobileMenuToggle" aria-label="Open Sidebar">
+        ☰
+    </button>
+</div>
+
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ================= SIDEBAR NAVIGATION ================= -->
+
+<aside class="sidebar" id="sidebar">
+
+    <div>
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">◆</div>
+                <div class="logo-text">
+                    <h2>BULE HORA MINING</h2>
+                    <p>West Guji Mineral Bureau</p>
+                </div>
+            </div>
+
+            <button class="collapse-btn" id="collapseBtn" title="Toggle Sidebar">
+                ❮
+            </button>
+        </div>
+
+        <div class="nav-category">Main Navigation</div>
+
+        <nav class="sidebar-nav" id="sidebarNav">
+            <a href="#home" class="active-link">
+                <span class="nav-icon">🏠</span>
+                <span class="nav-text">Home</span>
+            </a>
+            <a href="#rates">
+                <span class="nav-icon">💰</span>
+                <span class="nav-text">Gold Rates</span>
+            </a>
+            <a href="#gold-types">
+                <span class="nav-icon">🪙</span>
+                <span class="nav-text">Gold Types</span>
+            </a>
+            <a href="#services">
+                <span class="nav-icon">⚖️</span>
+                <span class="nav-text">Services</span>
+            </a>
+            <a href="#portals">
+                <span class="nav-icon">🔐</span>
+                <span class="nav-text">System Portals</span>
+            </a>
+            <a href="#about">
+                <span class="nav-icon">🏛️</span>
+                <span class="nav-text">About System</span>
+            </a>
+        </nav>
+    </div>
+
+    <div class="sidebar-footer">
+        <div class="sidebar-footer-btns">
+            <a href="#portals" class="btn btn-outline">Login to Portal</a>
+            <a href="#portals" class="btn btn-gold">Register Account</a>
+        </div>
+    </div>
+
+</aside>
+
+<!-- ================= MAIN CONTENT ================= -->
+
+<div class="main-wrapper" id="mainWrapper">
+
+    <!-- ================= HERO SLIDER ================= -->
+
+    <section class="hero-slider" id="home">
+
+        <div class="slide active"
+             style="background-image:linear-gradient(90deg, rgba(16,29,43,0.92), rgba(16,29,43,0.45)),url('https://images.unsplash.com/photo-1610375461246-83df859d849d?auto=format&fit=crop&w=1600&q=85')">
+
+            <div class="slide-content">
+
+                <span class="slide-label">
+                    BULE HORA • WEST GUJI • OROMIA
+                </span>
+
+                <h1>
+                    Digital Mineral & <span>Gold Trading</span>
+                    Management System
+                </h1>
+
+                <p>
+                    A modern digital platform designed to improve mineral and
+                    gold trading, licensing, quality verification, royalty
+                    management and transportation permit services in West Guji Zone.
+                </p>
+
+                <a href="#services" class="slider-btn">
+                    Explore Services
+                </a>
+
+                <a href="#rates" class="slider-btn second-btn">
+                    View Gold Rates
+                </a>
+
+            </div>
+        </div>
+
+        <div class="slide"
+             style="background-image:linear-gradient(90deg, rgba(16,29,43,0.92), rgba(16,29,43,0.45)),url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1600&q=85')">
+
+            <div class="slide-content">
+
+                <span class="slide-label">
+                    DIGITAL GOLD SERVICES
+                </span>
+
+                <h1>
+                    Reliable <span>Gold Trading</span> Services
+                </h1>
+
+                <p>
+                    Improve transparency and efficiency through digital
+                    gold trading records, licensing services and
+                    transaction management.
+                </p>
+
+                <a href="#gold-types" class="slider-btn">
+                    Explore Gold Types
+                </a>
+
+            </div>
+        </div>
+
+        <div class="slide"
+             style="background-image:linear-gradient(90deg, rgba(16,29,43,0.92), rgba(16,29,43,0.45)),url('https://images.unsplash.com/photo-1610375461369-d613b7a4e4e2?auto=format&fit=crop&w=1600&q=85')">
+
+            <div class="slide-content">
+
+                <span class="slide-label">
+                    WEST GUJI ZONE
+                </span>
+
+                <h1>
+                    Building a <span>Digital Mining</span> Future
+                </h1>
+
+                <p>
+                    Supporting modern mineral administration,
+                    digital licensing and secure transportation
+                    permit verification.
+                </p>
+
+                <a href="#portals" class="slider-btn">
+                    Access Portals
+                </a>
+
+            </div>
+        </div>
+
+        <button class="slider-arrow prev" onclick="changeSlide(-1)">❮</button>
+        <button class="slider-arrow next" onclick="changeSlide(1)">❯</button>
+
+        <div class="slider-dots">
+            <button class="dot active" onclick="showSlide(0)"></button>
+            <button class="dot" onclick="showSlide(1)"></button>
+            <button class="dot" onclick="showSlide(2)"></button>
+        </div>
+
+    </section>
+
+    <!-- ================= GOLD RATES ================= -->
+
+    <section class="rates-section" id="rates">
+
+        <div class="section-heading">
+            <h2>Daily <span>Gold Rates</span></h2>
+            <div class="section-line"></div>
+
+            <p>
+                Example gold prices based on purity level.
+                Official daily rates should be updated by authorized officers.
+            </p>
+        </div>
+
+        <div class="rates-grid">
+
+            <div class="rate-card">
+                <div class="karat">24K Gold</div>
+                <h3>9,850 ETB</h3>
+                <p>Per Gram</p>
+                <p>Purity: 99.9%</p>
+            </div>
+
+            <div class="rate-card">
+                <div class="karat">22K Gold</div>
+                <h3>9,020 ETB</h3>
+                <p>Per Gram</p>
+                <p>Purity: 91.6%</p>
+            </div>
+
+            <div class="rate-card">
+                <div class="karat">18K Gold</div>
+                <h3>7,380 ETB</h3>
+                <p>Per Gram</p>
+                <p>Purity: 75%</p>
+            </div>
+
+        </div>
+
+        <div class="note-wrapper">
+            <p class="demo-note">
+                ⚠ Demonstration values only — not verified live or official NBE rates.
+            </p>
+        </div>
+
+    </section>
+
+    <!-- ================= GOLD TYPES ================= -->
+
+    <section class="gold-types" id="gold-types">
+
+        <div class="section-heading">
+            <h2>Types of <span>Gold</span></h2>
+            <div class="section-line"></div>
+
+            <p>
+                Different forms of gold handled in the gold trading
+                and mineral management process.
+            </p>
+        </div>
+
+        <div class="gold-grid">
+
+            <!-- 1. Raw Gold -->
+            <div class="gold-card">
+                <div class="gold-image-wrapper">
+                    <img src="mekash1.jpg" alt="ጥሬ ወርቅ - Raw Gold Nugget">
+                    <span class="gold-badge">Type 01</span>
+                </div>
+
+                <div class="gold-card-content">
+                    <div>
+                        <h3>1. ጥሬ ወርቅ (Raw Gold)</h3>
+                        <p>
+                            Gold in its natural, unrefined form, obtained
+                            directly from mining activities before purification.
+                        </p>
+                    </div>
+                    <span class="gold-tag">Natural Gold</span>
+                </div>
+            </div>
+
+            <!-- 2. Alluvial Gold -->
+            <div class="gold-card">
+                <div class="gold-image-wrapper">
+                    <img src="mekash2.jpg" alt="የወርቅ ቅንጣቶች - Alluvial Gold">
+                    <span class="gold-badge">Type 02</span>
+                </div>
+
+                <div class="gold-card-content">
+                    <div>
+                        <h3>2. የወርቅ ቅንጣቶች (Alluvial Gold)</h3>
+                        <p>
+                            Small gold nuggets or particles found in riverbeds,
+                            streams and sediment deposits.
+                        </p>
+                    </div>
+                    <span class="gold-tag">Alluvial / Placer Gold</span>
+                </div>
+            </div>
+
+            <!-- 3. Gold Dust / Flakes -->
+            <div class="gold-card">
+                <div class="gold-image-wrapper">
+                    <img src="mekash3.jpg" alt="የወርቅ አቧራ እና ሳንቲሞች - Gold Flakes & Bullion">
+                    <span class="gold-badge">Type 03</span>
+                </div>
+
+                <div class="gold-card-content">
+                    <div>
+                        <h3>3. የወርቅ አቧራ (Gold Dust & Flakes)</h3>
+                        <p>
+                            Very fine gold particles, flakes, and processed pieces
+                            separated from sand and other materials.
+                        </p>
+                    </div>
+                    <span class="gold-tag">Gold Dust / Flakes</span>
+                </div>
+            </div>
+
+            <!-- 4. Gold Ore / Quartz Rock -->
+            <div class="gold-card">
+                <div class="gold-image-wrapper">
+                    <img src="image.png" alt="ከድንጋይ ጋር የተያያዘ ወርቅ - Gold Ore">
+                    <span class="gold-badge">Type 04</span>
+                </div>
+
+                <div class="gold-card-content">
+                    <div>
+                        <h3>4. ከድንጋይ ጋር የተያያዘ ወርቅ</h3>
+                        <p>
+                            Gold-bearing rocks and mineral ores containing
+                            gold mixed with natural rock formations.
+                        </p>
+                    </div>
+                    <span class="gold-tag">Gold Ore / Quartz Rock</span>
+                </div>
+            </div>
+
+            <!-- 5. Refined Gold Bars -->
+            <div class="gold-card">
+                <div class="gold-image-wrapper">
+                    <img src="mekash.jpg" alt="የተጣራ የወርቅ ባር - Refined 999.9 Gold Bars">
+                    <span class="gold-badge">Type 05</span>
+                </div>
+
+                <div class="gold-card-content">
+                    <div>
+                        <h3>5. የተጣራ የወርቅ ባር</h3>
+                        <p>
+                            Refined gold shaped into 999.9 fine bars after processing,
+                            commonly classified according to purity such as 24K or 22K.
+                        </p>
+                    </div>
+                    <span class="gold-tag">Refined Gold Bars</span>
+                </div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= SERVICES ================= -->
+
+    <section class="services-section" id="services">
+
+        <div class="section-heading">
+            <h2>Our <span>Services</span></h2>
+            <div class="section-line"></div>
+
+            <p>
+                Digital services for transparent and efficient
+                mineral and gold trading management.
+            </p>
+        </div>
+
+        <div class="services-grid">
+
+            <div class="service-card">
+                <div class="service-icon">📄</div>
+                <h3>Online Licensing</h3>
+                <p>
+                    Apply for new mining and gold trading licenses,
+                    renew licenses and track application status online.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">⚖️</div>
+                <h3>Quality & Weight Verification</h3>
+                <p>
+                    Record gold weight, purity and quality information
+                    to support accurate and transparent transactions.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">💳</div>
+                <h3>Royalty & QR Receipt</h3>
+                <p>
+                    Manage royalty payment records and generate
+                    QR-based digital receipts for verification.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🚚</div>
+                <h3>Transportation Permit</h3>
+                <p>
+                    Manage digital gold transportation permits
+                    and support permit verification at checkpoints.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📊</div>
+                <h3>Reports & Analytics</h3>
+                <p>
+                    Prepare reports about gold transactions,
+                    licensing activities and royalty records.
+                </p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🔐</div>
+                <h3>User Management</h3>
+                <p>
+                    Manage system users and provide role-based
+                    access for authorized system participants.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= USER PORTALS ================= -->
+
+    <section class="portals-section" id="portals">
+
+        <div class="section-heading">
+            <h2>System <span>Portals</span></h2>
+            <div class="section-line"></div>
+
+            <p>
+                Select your user role to access the appropriate
+                management portal.
+            </p>
+        </div>
+
+        <div class="portals-grid">
+
+            <div class="portal-card">
+                <div class="portal-icon">👨‍💼</div>
+                <h3>Gold Trader</h3>
+
+                <p>
+                    Manage trading activities, applications,
+                    transactions and permits.
+                </p>
+
+                <button class="btn btn-gold" onclick="demoMessage('Gold Trader')">
+                    Access Portal
+                </button>
+            </div>
+
+            <div class="portal-card">
+                <div class="portal-icon">📋</div>
+                <h3>Licensing Officer</h3>
+
+                <p>
+                    Review applications, approve licenses
+                    and manage license records.
+                </p>
+
+                <button class="btn btn-gold" onclick="demoMessage('Licensing Officer')">
+                    Access Portal
+                </button>
+            </div>
+
+            <div class="portal-card">
+                <div class="portal-icon">🕵️</div>
+                <h3>Field Inspector</h3>
+
+                <p>
+                    Verify transportation permits,
+                    inspect transactions and report activities.
+                </p>
+
+                <button class="btn btn-gold" onclick="demoMessage('Field Inspector')">
+                    Access Portal
+                </button>
+            </div>
+
+            <div class="portal-card">
+                <div class="portal-icon">⚙️</div>
+                <h3>System Admin</h3>
+
+                <p>
+                    Manage users, system settings,
+                    reports and overall system activities.
+                </p>
+
+                <button class="btn btn-gold" onclick="demoMessage('System Admin')">
+                    Access Portal
+                </button>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+
+    <section class="about-section" id="about">
+
+        <div class="about-content">
+
+            <div>
+                <h2>About Bule Hora Mining System</h2>
+
+                <p>
+                    The Bule Hora Mineral and Gold Trading Management
+                    System is designed to support the digital management
+                    of mineral and gold trading activities in Bule Hora
+                    and the wider West Guji Zone.
+                </p>
+
+                <p>
+                    The platform aims to improve service delivery,
+                    strengthen transparency, simplify licensing
+                    processes and support reliable record management.
+                </p>
+
+                <p>
+                    It provides a common digital environment for
+                    traders, licensing officers, field inspectors
+                    and system administrators.
+                </p>
+
+                <a href="#services" class="btn btn-gold">
+                    Learn More
+                </a>
+            </div>
+
+            <div class="about-box">
+                <div class="big-icon">🏛️</div>
+
+                <h3>West Guji Zone</h3>
+
+                <p>Mineral & Gold Trading Management</p>
+                <p>Bule Hora, Oromia, Ethiopia</p>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer-grid">
+
+            <div>
+                <h3>BULE HORA MINING</h3>
+
+                <p>
+                    Mineral and Gold Trading Management System
+                    for improved digital services in West Guji Zone.
+                </p>
+
+                <p>📍 Bule Hora, Oromia, Ethiopia</p>
+                <p>📞 +251 XXX XXX XXX</p>
+                <p>✉️ info@example.com</p>
+            </div>
+
+            <div>
+                <h3>Quick Links</h3>
+
+                <a href="#home">Home</a>
+                <a href="#rates">Gold Rates</a>
+                <a href="#gold-types">Gold Types</a>
+                <a href="#services">Services</a>
+                <a href="#about">About Us</a>
+            </div>
+
+            <div>
+                <h3>System Links</h3>
+
+                <a href="#portals">Gold Trader Portal</a>
+                <a href="#portals">Licensing Portal</a>
+                <a href="#portals">Inspector Portal</a>
+                <a href="#portals">Admin Portal</a>
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            <p>
+                &copy; <span id="currentYear"></span>
+                Bule Hora Mineral & Gold Trading Management System.
+                All Rights Reserved.
+            </p>
+        </div>
+
+    </footer>
+
+</div>
+
+<button id="topButton" title="Back to top">↑</button>
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+/* DESKTOP SIDEBAR COLLAPSE */
+const sidebar = document.getElementById("sidebar");
+const mainWrapper = document.getElementById("mainWrapper");
+const collapseBtn = document.getElementById("collapseBtn");
+
+collapseBtn.addEventListener("click", function() {
+    sidebar.classList.toggle("collapsed");
+    mainWrapper.classList.toggle("expanded");
+    collapseBtn.textContent = sidebar.classList.contains("collapsed") ? "❯" : "❮";
+});
+
+/* MOBILE SIDEBAR TOGGLE */
+const mobileMenuToggle = document.getElementById("mobileMenuToggle");
+const sidebarOverlay = document.getElementById("sidebarOverlay");
+
+function closeMobileSidebar() {
+    sidebar.classList.remove("mobile-open");
+    sidebarOverlay.classList.remove("active");
+}
+
+mobileMenuToggle.addEventListener("click", function() {
+    sidebar.classList.toggle("mobile-open");
+    sidebarOverlay.classList.toggle("active");
+});
+
+sidebarOverlay.addEventListener("click", closeMobileSidebar);
+
+document.querySelectorAll("#sidebarNav a, .sidebar-footer a").forEach(function(link) {
+    link.addEventListener("click", closeMobileSidebar);
+});
+
+/* ACTIVE SIDEBAR LINK ON SCROLL */
+const sections = document.querySelectorAll("section");
+const navLinks = document.querySelectorAll("#sidebarNav a");
+
+window.addEventListener("scroll", function() {
+    let current = "";
+    sections.forEach(function(section) {
+        const sectionTop = section.offsetTop - 150;
+        if (window.scrollY >= sectionTop) {
+            current = section.getAttribute("id");
+        }
+    });
+
+    navLinks.forEach(function(link) {
+        link.classList.remove("active-link");
+        if (link.getAttribute("href") === "#" + current) {
+            link.classList.add("active-link");
+        }
+    });
+});
+
+/* GOLD TRADER AND USER PORTALS DEMO */
+function demoMessage(portalName) {
+    alert(
+        portalName +
+        " Portal\n\n" +
+        "This is a front-end demonstration.\n" +
+        "Login and database functionality will be added in the backend version."
+    );
+}
+
+/* CURRENT YEAR */
+document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+/* BACK TO TOP */
+const topButton = document.getElementById("topButton");
+
+window.addEventListener("scroll", function() {
+    if (window.scrollY > 300) {
+        topButton.style.display = "block";
+    } else {
+        topButton.style.display = "none";
+    }
+});
+
+topButton.addEventListener("click", function() {
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+});
+
+/* HERO IMAGE SLIDER */
+let currentSlide = 0;
+const slides = document.querySelectorAll(".slide");
+const dots = document.querySelectorAll(".dot");
+let sliderTimer;
+
+function showSlide(index) {
+    slides[currentSlide].classList.remove("active");
+    dots[currentSlide].classList.remove("active");
+
+    currentSlide = (index + slides.length) % slides.length;
+
+    slides[currentSlide].classList.add("active");
+    dots[currentSlide].classList.add("active");
+
+    resetSliderTimer();
+}
+
+function changeSlide(direction) {
+    showSlide(currentSlide + direction);
+}
+
+function resetSliderTimer() {
+    clearInterval(sliderTimer);
+    sliderTimer = setInterval(function() {
+        showSlide(currentSlide + 1);
+    }, 5000);
+}
+
+resetSliderTimer();
+
+</script>
+
+</body>
+</html>
